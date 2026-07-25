@@ -1,0 +1,6 @@
+{
+  "name": "수학 SOS : 공통수학1 맞춤 처방전",
+  "description": "공통수학1 오답 답안의 오개념을 핀포인트로 진단하고, 맞춤형 피드백과 3단계 성취감 상승 발문을 제시하는 AI 수업 도우미",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
