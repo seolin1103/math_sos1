@@ -219,6 +219,11 @@ Guidelines:
     }
   });
 
+  // Handle unmatched /api routes with JSON 404
+  app.all("/api/*", (req, res) => {
+    res.status(404).json({ error: `요청하신 API 엔드포인트를 찾을 수 없습니다: ${req.method} ${req.path}` });
+  });
+
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({

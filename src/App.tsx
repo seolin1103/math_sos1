@@ -83,10 +83,24 @@ export default function App() {
         body: JSON.stringify(formData),
       });
 
-      const data = await res.json();
+      const contentType = res.headers.get('content-type');
+      let data: any = null;
 
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || '진단 생성 실패');
+      if (contentType && contentType.includes('application/json')) {
+        data = await res.json();
+      } else {
+        const text = await res.text();
+        throw new Error(
+          `서버 응답 오류 (${res.status}): ${
+            text.startsWith('The page') || text.includes('<!DOCTYPE') || text.includes('<html')
+              ? '서버 응답이 JSON 형식이 아닙니다. (API 엔드포인트 또는 GEMINI_API_KEY 설정을 확인하세요)'
+              : text || res.statusText
+          }`
+        );
+      }
+
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || `진단 생성 실패 (상태 코드: ${res.status})`);
       }
 
       setDiagnosticResult(data.data as DiagnosticResult);
